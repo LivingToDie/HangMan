@@ -4,7 +4,7 @@ public class Main {
     static Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) {
         while (true) {
-            System.out.println("(Н) - Начать новую игру или (В) - выйти из приложения");
+            System.out.print("(Н) - Начать новую игру или (В) - выйти из приложения ");
             char select = readInput();
             if (select == 'н') {
                 Game.start();
@@ -12,13 +12,21 @@ public class Main {
                 scanner.close();
                 System.exit(0);
             } else {
-                System.out.println("Введите (Н) для начала новой игры или (В) для выхода");
+                System.out.print("Введите (Н) для начала новой игры или (В) для выхода ");
             }
         }
     }
 
     static char readInput() {
-        return scanner.nextLine().toLowerCase().charAt(0);
+        char first = ' ';
+        do {
+            String line = scanner.nextLine();
+            if (!line.isEmpty())
+                first = line.charAt(0);
+            else
+                System.out.println("invalid input");
+        } while (!Character.isLetter(first));
+        return first;
     }
 
 }
