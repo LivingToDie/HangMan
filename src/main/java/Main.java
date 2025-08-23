@@ -22,7 +22,7 @@ public class Main {
         do {
             String line = scanner.nextLine();
             if (!line.isEmpty())
-                first = line.charAt(0);
+                first = line.toLowerCase().charAt(0);
             else
                 System.out.println("invalid input");
         } while (!Character.isLetter(first));
